@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whiteboard | DoodleBoard</title>
+
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #d4d7de;  /* Light grey like screenshot */
+    font-family: Arial, sans-serif;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    background: #1b1e29;
+    padding: 12px 20px;
+    border-radius: 14px;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .tool-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    border: none;
+    background: #2a2f3b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .color-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+
+  .active {
+    outline: 2px solid white;
+  }
+</style>
+</head>
+
+<body>
+<canvas id="board"></canvas>
+
+<!-- Bottom Toolbar -->
+<div class="toolbar">
+  <button class="tool-btn" id="pen">✏️</button>
+  <button class="tool-btn" id="eraser">🧽</button>
+
+  <button class="color-btn" id="blue" style="background:#264de4;"></button>
+  <button class="color-btn" id="purple" style="background:#9b5de5;"></button>
+  <button class="color-btn" id="red" style="background:#e63946;"></button>
+  <button class="color-btn" id="green" style="background:#2a9d8f;"></button>
+
+  <button class="tool-btn" id="undo">↩️</button>
+  <button class="tool-btn" id="clear">🗑️</button>
+</div>
+
+<script>
+  const canvas = document.getElementById("board");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let drawing = false;
+  let strokeColor = "#264de4"; // default blue
+  let strokeWidth = 3;
+  let history = [];
+  let isEraser = false;
+
+  function startDraw(e) {
+    drawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.clientX, e.clientY);
+  }
+
+  function draw(e) {
+    if (!drawing) return;
+    ctx.lineWidth = strokeWidth;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = isEraser ? "#d4d7de" : strokeColor;
+    ctx.lineTo(e.clientX, e.clientY);
+    ctx.stroke();
+  }
+
+  function stopDraw() {
+    drawing = false;
+    ctx.closePath();
+    history.push(canvas.toDataURL());
+  }
+
+  document.addEventListener("mousedown", startDraw);
+  document.addEventListener("mousemove", draw);
+  document.addEventListener("mouseup", stopDraw);
+
+  // Tools
+  document.getElementById("pen").onclick = () => {
+    isEraser = false;
+    strokeWidth = 3;
+  };
+
+  document.getElementById("eraser").onclick = () => {
+    isEraser = true;
+    strokeWidth = 25;
+  };
+
+  // Colors
+  document.querySelectorAll(".color-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      isEraser = false;
+      strokeColor = btn.style.background;
+    });
+  });
+
+  // Undo
+  document.getElementById("undo").onclick = () => {
+    if (history.length > 0) {
+      let prev = new Image();
+      prev.src = history.pop();
+      prev.onload = () => ctx.drawImage(prev, 0, 0);
+    }
+  };
+
+  // Clear board
+  document.getElementById("clear").onclick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DoodleBoard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+  background-image: url("bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+    /* Floating gradient bubbles */
+    .glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.45;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .g1 {
+      background: #4b7bff;
+      top: -80px;
+      left: -80px;
+    }
+
+    .g2 {
+      background: #9b5de5;
+      bottom: -120px;
+      right: -100px;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(-20px);
+      }
+
+      to {
+        transform: translateY(20px);
+      }
+    }
+
+    .container {
+      text-align: center;
+      z-index: 2;
+      animation: fadeIn 1.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      opacity: 0.75;
+    }
+
+    .btn {
+      margin-top: 30px;
+      font-size: 1.2rem;
+      padding: 14px 32px;
+      border-radius: 12px;
+      border: none;
+      background: #4b7bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.25s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      transform: scale(1.07);
+      background: #325bf5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Glow animation -->
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+
+  <!-- Hero Content -->
+  <div class="container">
+    <h1>DoodleBoard</h1>
+    <p><b>Draw anything. Anytime.</b><br>Unleash your creativity — no limits.</p>
+
+    <button class="btn" onclick="location.href='app.html'">
+      Start Drawing →
+    </button>
+  </div>
+
+</body>
+
+</html>
